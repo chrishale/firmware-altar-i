@@ -40,7 +40,7 @@
 			compatible = "zmk,behavior-hold-tap";
 			display-name = "HOLD_TAP_BT_CLEAR";
 			#binding-cells = <2>;
-			tapping-term-ms = <3000>;  // Changed to 3000ms (3 seconds)
+			tapping-term-ms = <15000>;  // Hold for 15 seconds to clear BLE bond
 			quick-tap-ms = <0>;
 			flavor = "hold-preferred";  // Changed to hold-preferred
 			bindings = <&bt_clr_macro>, <&none>;
@@ -67,13 +67,14 @@
 			tapping-term-ms = <200>;
 			quick-tap-ms = <0>;
 			flavor = "tap-preferred";
-			bindings = <&mo>, <&emoji_picker>;  // Hold: momentary layer, Tap: Emoji Picker
+			bindings = <&mo>, <&kp GLOBE>;  // Hold: momentary layer, Tap: native Globe/Fn key (OS-controlled)
 		};
 		enter_cmd: enter_cmd {
 			compatible = "zmk,behavior-mod-morph";
 			#binding-cells = <0>;
 			bindings = <&kp ENTER>, <&enter_win_toggle>;  // Normal: ENTER, With CMD: check for CTRL
 			mods = <(MOD_LGUI | MOD_RGUI)>;
+			keep-mods = <(MOD_LGUI | MOD_RGUI)>;  // Preserve CMD so CMD+ENTER stays CMD+ENTER
 		};
 		enter_win_toggle: enter_win_toggle {
 			compatible = "zmk,behavior-mod-morph";
